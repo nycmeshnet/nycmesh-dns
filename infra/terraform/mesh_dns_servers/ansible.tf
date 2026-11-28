@@ -34,7 +34,9 @@ resource "ansible_group" "knot-authoritative" {
     TSIG_KEY_NN                  = var.tsig_key_nn
     TSIG_KEY_HOMEASSISTANT       = var.tsig_key_ha
     KNOT_MASTER_MGT_IP           = var.knot_master_mgt_ip
-    KNOT_SECONDARY_MGT_IPS       = var.knot_secondary_mgt_ips
+    # ansible_group.variables must be a map of strings, so the list is passed
+    # joined and split back apart in knot.conf.j2
+    KNOT_SECONDARY_MGT_IPS       = join(", ", var.knot_secondary_mgt_ips)
   }
 }
 
