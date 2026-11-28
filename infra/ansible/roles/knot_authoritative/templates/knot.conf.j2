@@ -32,7 +32,8 @@
   {"domain": "jenkins.mesh.nycmesh.net", "file": "jenkins.mesh.nycmesh.net.zone", "acl": ["acl-update-jenkins"]},
   {"domain": "bao.mesh.nycmesh.net", "file": "bao.mesh.nycmesh.net.zone", "acl": ["acl-update-bao"]},
   {"domain": "keycloak-admin.mesh.nycmesh.net", "file": "keycloak-admin.mesh.nycmesh.net.zone", "acl": ["acl-update-keycloak"]},
-  {"domain": "cloud.mesh.nycmesh.net", "file": "cloud.mesh.nycmesh.net.zone", "acl": ["acl-update-cloud"]}
+  {"domain": "cloud.mesh.nycmesh.net", "file": "cloud.mesh.nycmesh.net.zone", "acl": ["acl-update-cloud"]},
+  {"domain": "oxidized.mesh.nycmesh.net", "file": "oxidized.mesh.nycmesh.net.zone", "acl": ["acl-update-oxidized"]}
 ] %}
 
 server:
@@ -224,6 +225,12 @@ acl:
     update-type: [TXT]
     update-owner-match: equal
     update-owner-name: _acme-challenge.cloud.mesh.nycmesh.net.
+    key: k8s.lb.prod3
+  - id: acl-update-oxidized
+    action: update
+    update-type: [TXT]
+    update-owner-match: equal
+    update-owner-name: _acme-challenge.oxidized.mesh.nycmesh.net.
     key: k8s.lb.prod3
 
 zone:
