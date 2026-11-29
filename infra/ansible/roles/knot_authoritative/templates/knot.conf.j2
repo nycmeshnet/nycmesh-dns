@@ -10,7 +10,8 @@
    DDNS updates received by a secondary are forwarded to the master. The forwarded
    update is not re-signed, so the peer ACL allows keyless `update` from peers. #}
 {% set knot_master_mgt_ip = KNOT_MASTER_MGT_IP | default("") %}
-{% set knot_secondary_mgt_ips = KNOT_SECONDARY_MGT_IPS | default([]) %}
+{# passed from terraform as a comma-separated string (group variables must be strings) #}
+{% set knot_secondary_mgt_ips = (KNOT_SECONDARY_MGT_IPS | default("")) | split(",") | select("ne", "") | map("trim") | list %}
 {% set knot_mirroring = knot_master_mgt_ip != "" and knot_secondary_mgt_ips | length > 0 %}
 {% set knot_is_master = knot_mirroring and INTERNAL_MGT_IP == knot_master_mgt_ip %}
 {% set knot_peers = knot_secondary_mgt_ips if knot_is_master else [knot_master_mgt_ip] %}
