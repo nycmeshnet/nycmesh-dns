@@ -93,6 +93,8 @@ keycloak-admin NS nycmesh-713-dns-auth-3
 cloud NS nycmesh-713-dns-auth-3
 ; oxidized
 oxidized NS nycmesh-713-dns-auth-3
+; registry
+registry NS nycmesh-713-dns-auth-3
 
 ; doh
 doh NS nycmesh-713-dns-auth-3
