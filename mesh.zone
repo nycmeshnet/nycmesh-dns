@@ -134,6 +134,7 @@ octoprint.room A 10.70.147.150
 ; Supernode3
 l2tpvpn.sn3 A 199.170.132.6
 wgvpn.sn3 A 199.170.132.43
+nycmesh-713-edge A 10.70.89.131
 
 ; Supernode10
 l2tpvpn.sn10 A 23.158.16.21
@@ -148,8 +149,8 @@ wgvpn.sn10 A 23.158.16.28
 ; record for rDNS others
 sn10edge2-sn10core1.internal A 10.70.102.1
 sn10core1-sn10edge2.internal A 10.70.102.2
-nycmesh-10-nat A 10.70.102.6
-nycmesh-sn10-edge1-temp A 10.70.102.132
+nycmesh-10-nat A 10.70.103.1
+nycmesh-10-edge A 10.70.102.132
 
 
 
