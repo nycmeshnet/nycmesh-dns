@@ -636,7 +636,7 @@ resource "namedotcom_record" "website_map" {
   domain_name = "nycmesh.net"
   host        = "map"
   record_type = "CNAME"
-  answer      = "k8s-stateless-prod.nycmesh.net"
+  answer      = "kubernetes-lb-prod3.nycmesh.net"
 }
 
 resource "namedotcom_record" "website_map_dev" {
