@@ -1,11 +1,17 @@
 collections:
-  - name: datadog.dd
-    version: 6.4.0
-  - name: cloud.terraform
-    version: 3.0.0
-  - name: ansible.posix
-    version: 1.6.2
-  - name: nycmesh.common
-    source: git+https://github.com/nycmeshnet/nycmesh-ansible.git
+  # datadog.dd 6.4.0
+  - name: git+https://github.com/ansible-collections/Datadog.git
+    type: git
+    version: b8a5811a0f2e0bf2ef70cc4f1f6bdc5477c82964
+  # cloud.terraform 3.0.0
+  - name: git+https://github.com/ansible-collections/cloud.terraform.git
+    type: git
+    version: 224fadc51094c96af261f8471827aa780640f38d
+  # ansible.posix 1.6.2
+  - name: git+https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: 31376a3ee6bda4ff735ce43bf76e808a6593873f
+  # nycmesh.common latest main
+  - name: git+https://github.com/nycmeshnet/nycmesh-ansible.git
     type: git
     version: main
