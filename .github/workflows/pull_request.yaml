@@ -37,12 +37,12 @@ jobs:
         run: find . -type f -name "*.zone" -print0 | xargs -0L1 kzonecheck -v
 
       - name: Setup ansible
-        run: pip install --require-hashes -r requirements.txt && export PATH="$HOME/.local/bin:$PATH" && ansible-galaxy collection install --force -r infra/ansible/roles/requirements.yml
+        run: pip install --require-hashes -r requirements.txt && export PATH="$HOME/.local/bin:$PATH" && ansible-galaxy collection install --force --no-deps -r infra/ansible/roles/requirements.yml
 
       - name: Run ansible-lint
         uses: ansible/ansible-lint@8ba9595a4acd1b906eb75568b34f6ef592cd1528 # v25
         with:
-          args: ""
+          args: "--offline"
           setup_python: "true"
           working_directory: "./infra/ansible/"
           requirements_file: ""
