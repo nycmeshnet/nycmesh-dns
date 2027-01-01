@@ -1,11 +1,3 @@
-- name: Add trusted SSH keys
-  ansible.posix.authorized_key:
-    user: debian
-    state: present
-    key: '{{ item }}'
-  with_file:
-    - "trusted_ssh_keys"
-
 - name: Install deps
   ansible.builtin.apt:
     lock_timeout: 120

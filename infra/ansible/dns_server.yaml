@@ -2,6 +2,7 @@
   hosts: knot-authoritative
   become: true
   roles:
+    - role: nycmesh.common.ssh_keys
     - role: dns_ssh
     - role: dns_ospf
     - role: dns_telegraf
@@ -12,6 +13,7 @@
   hosts: knot-recursive
   become: true
   roles:
+    - role: nycmesh.common.ssh_keys
     - role: dns_ssh
     - role: dns_ospf
     - role: dns_telegraf
